@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Un petit univers pour Rahma 🎀</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e889ae;
+    --dark: #bd527e;
+    --text: #87546c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, white, transparent 35%),
+        radial-gradient(circle at 90% 85%, #f8c9dd, transparent 35%),
+        linear-gradient(135deg, #fff4f8, #fbdce9, #fff5f8);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 17px;
+}
+
+.container {
+    width: 100%;
+    max-width: 570px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.arabic {
+    direction: rtl;
+    font-family: 'Amiri', serif;
+    line-height: 2;
+    color: #a45b7d;
+}
+
+/* DECORATIONS */
+
+.decoration {
+    position: fixed;
+    pointer-events: none;
+    opacity: .7;
+    animation: float 6s ease-in-out infinite;
+    z-index: 1;
+}
+
+.d1 { top: 9%; left: 7%; font-size: 30px; }
+.d2 { top: 18%; right: 7%; font-size: 26px; }
+.d3 { bottom: 12%; left: 8%; font-size: 28px; }
+.d4 { bottom: 16%; right: 9%; font-size: 28px; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: #b87996;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 9vw, 60px);
+    line-height: 1.2;
+    color: var(--dark);
+    font-weight: 500;
+}
+
+h1 span {
+    display: block;
+    font-style: italic;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.subtitle {
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px auto 10px;
+    max-width: 400px;
+    color: #95637c;
+}
+
+.subtitle-ar {
+    font-size: 21px;
+    margin: 10px auto;
+}
+
+/* BUTTONS */
+
+.btn {
+    background: linear-gradient(135deg, #ed9cbd, #d96f9e);
+    border: none;
+    padding: 14px 28px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 40px;
+    box-shadow: 0 8px 20px #c45c8930;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #c45c8940;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    width: 220px;
+    height: 165px;
+    margin: 45px auto 20px;
+    position: relative;
+    cursor: pointer;
+    perspective: 700px;
+}
+
+.envelope {
+    width: 200px;
+    height: 130px;
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    background: #e99bb9;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #b84d7930;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f5b5cc;
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #dc7fa5;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    top: 0;
+    left: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 75px solid #f8c6d9;
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: #c65a83;
+    border: 2px solid #f9d6e4;
+    border-radius: 50%;
+    z-index: 7;
+    left: 82px;
+    top: 65px;
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* GIFT */
+
+.gift-area {
+    width: 240px;
+    height: 230px;
+    margin: 15px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.gift {
+    width: 150px;
+    height: 115px;
+    position: relative;
+    margin-top: 35px;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 12px 12px #c65c8a30);
+}
+
+.box-body {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 100px;
+    border-radius: 5px 5px 12px 12px;
+    background: linear-gradient(135deg, #ee9fbd, #d65b91);
+}
+
+.box-body::before {
+    content: "";
+    position: absolute;
+    left: 63px;
+    width: 24px;
+    height: 100%;
+    background: #ffe4ae;
+}
+
+.box-lid {
+    position: absolute;
+    top: -18px;
+    left: -10px;
+    width: 170px;
+    height: 30px;
+    border-radius: 6px;
+    background: #f2a9c5;
+    z-index: 3;
+    transition: 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.box-lid::after {
+    content: "";
+    position: absolute;
+    left: 73px;
+    width: 24px;
+    height: 30px;
+    background: #ffe4ae;
+}
+
+.bow {
+    position: absolute;
+    top: -47px;
+    left: 60px;
+    width: 48px;
+    height: 28px;
+    z-index: 4;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 23px;
+    border: 7px solid #ffe4ae;
+    border-radius: 50% 50% 50% 10%;
+}
+
+.bow::before { transform: rotate(30deg); left: -8px; }
+.bow::after { transform: scaleX(-1) rotate(30deg); left: 15px; }
+
+.gift.open .box-lid {
+    transform: translate(35px, -90px) rotate(30deg);
+}
+
+.gift.open {
+    animation: none;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* CARDS */
+
+.card {
+    background: #ffffffd9;
+    border: 1px solid #f5c9da;
+    padding: 30px 24px;
+    border-radius: 25px;
+    margin-top: 22px;
+    box-shadow: 0 15px 40px #bd527e18;
+    animation: appear .9s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 2;
+    margin: 15px 0;
+    color: #89566f;
+}
+
+.card .arabic {
+    font-size: 21px;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: #eab3ca;
+    margin: 22px auto;
+}
+
+/* QUIZ */
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.quiz-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 16px;
+    border: 1px solid #f0c2d5;
+    background: #fff1f6;
+    color: #bd527e;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.quiz-btn:hover {
+    background: #f7d5e4;
+    transform: scale(1.04);
+}
+
+.quiz-message {
+    margin-top: 25px;
+    animation: appear .6s ease;
+}
+
+.quiz-message h2 {
+    font-size: 27px;
+}
+
+.quiz-message p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* FINAL PAGE */
+
+.final-message {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 6vw, 35px);
+    line-height: 1.6;
+    color: #bd527e;
+    margin-top: 25px;
+}
+
+.final-emoji {
+    font-size: 55px;
+    margin: 25px 0;
+}
+
+/* SIGNATURE */
+
+.signature {
+    border-top: 1px solid #f0d2df;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.signature strong {
+    display: block;
+    color: #bd527e;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-top: 12px;
+}
+
+.footer {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b47c96;
+    margin-top: 35px;
+}
+
+/* PARTICLES */
+
+.particle {
+    position: fixed;
+    bottom: -40px;
+    z-index: 20;
+    pointer-events: none;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:480px) {
+    .card { padding: 25px 18px; }
+    .d1 { left: 2%; }
+    .d2 { right: 2%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration d1">🌸</div>
+<div class="decoration d2">✨</div>
+<div class="decoration d3">🦋</div>
+<div class="decoration d4">🌷</div>
+
+<main class="page">
+<div class="container">
+
+<!-- PAGE 1 : ENVELOPPE -->
+
+<section id="step1">
+
+    <div class="eyebrow">A SPECIAL DAY • A SPECIAL PERSON</div>
+
+    <h1>
+        Happy Birthday
+        <span>Rahma ♡</span>
+    </h1>
+
+    <h2 class="arabic" style="font-size:34px;">
+        عيد ميلاد سعيد يا رحمة
+    </h2>
+
+    <p class="subtitle">
+        Aujourd'hui, j'ai préparé quelque chose
+        de spécial pour toi.
+        <br>
+        Mais avant de découvrir ta surprise,
+        une petite enveloppe t'attend...
+    </p>
+
+    <p class="arabic subtitle-ar">
+        اليوم أعددت لكِ شيئاً مميزاً،
+        لكن قبل اكتشاف المفاجأة، هناك رسالة صغيرة تنتظركِ...
+    </p>
+
+    <div class="envelope-area" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="seal">R</div>
+        </div>
+    </div>
+
+    <p style="font-size:13px;color:#a45b7d;">
+        💌 Clique sur l'enveloppe
+    </p>
+
+    <p class="arabic" style="font-size:18px;">
+        اضغطي على الظرف
+    </p>
+
+    <button class="btn" onclick="openEnvelope()">
+        Découvrir mon invitation ♡
+    </button>
+
+</section>
+
+<!-- PAGE 2 : CADEAU -->
+
+<section id="step2" class="hidden">
+
+    <div class="eyebrow">JUST FOR YOU • خصيصاً لكِ</div>
+
+    <h1 style="font-size:42px;">
+        Une petite surprise
+    </h1>
+
+    <h2 class="arabic">مفاجأة صغيرة</h2>
+
+    <p class="subtitle">
+        Ce site a été imaginé, conçu et créé
+        par moi spécialement pour ton anniversaire.
+        Chaque détail a été préparé pour cette occasion !
+    </p>
+
+    <div class="gift-area" onclick="openGift()">
+        <div class="gift" id="gift">
+            <div class="box-body"></div>
+            <div class="box-lid"></div>
+            <div class="bow"></div>
+        </div>
+    </div>
+
+    <p id="giftLabel" style="font-size:13px;">
+        🎀 Ton cadeau t'attend !
+    </p>
+
+    <p class="arabic" style="font-size:18px;">
+        هديتكِ بانتظاركِ!
+    </p>
+
+    <button class="btn" id="giftButton" onclick="openGift()">
+        Ouvrir le cadeau 🎁
+    </button>
+
+</section>
+
+<!-- PAGE 3 : MESSAGE ANNIVERSAIRE -->
+
+<section id="step3" class="hidden">
+
+    <div class="card">
+
+        <div style="font-size:35px;">🎉 🌸 🎀</div>
+
+        <h2>Joyeux anniversaire Rahma !</h2>
+
+        <h2 class="arabic" style="margin-top:10px;">
+            كل عام وأنتِ بخير يا رحمة!
+        </h2>
+
+        <p>
+            Je te souhaite une magnifique journée
+            remplie de sourires, de bonheur
+            et de beaux moments.
+            <br><br>
+            Que cette nouvelle année t'apporte
+            beaucoup de réussite, de santé,
+            de sérénité et de belles surprises.
+            <br><br>
+            Profite de chaque instant,
+            aujourd'hui est ta journée !
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="arabic">
+            أتمنى لكِ يوماً رائعاً مليئاً بالابتسامات
+            والسعادة واللحظات الجميلة.
+            <br><br>
+            أتمنى أن تحمل لكِ سنتكِ الجديدة
+            الكثير من النجاح والصحة والراحة
+            والمفاجآت السعيدة.
+            <br><br>
+            استمتعي بكل لحظة، فهذا يومكِ!
+        </p>
+
+        <button class="btn" onclick="showStep('stepQuiz')">
+            Encore une petite question 
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 4 : QUESTIONNAIRE -->
+
+<section id="stepQuiz" class="hidden">
+
+    <div class="card">
+
+        <div style="font-size:45px;">🎂 😂 🎀</div>
+
+        <div class="eyebrow">IMPORTANT QUESTION</div>
+
+        <h2>Petite question Rahma...</h2>
+
+        <p style="font-size:16px;">
+            Quel âge as-tu aujourd'hui ?
+        </p>
+
+        <p style="font-size:12px;color:#b87996;">
+            Attention, réfléchis bien avant de répondre 😂
+        </p>
+
+        <div class="quiz-options">
+
+            <button class="quiz-btn" onclick="checkAge(5)">
+                5 ans 👶
+            </button>
+
+            <button class="quiz-btn" onclick="checkAge(20)">
+                20 ans 🎀
+            </button>
+
+            <button class="quiz-btn" onclick="checkAge(100)">
+                100 ans 👵
+            </button>
+
+        </div>
+
+        <div id="quizResult" class="quiz-message"></div>
+
+    </div>
+
+</section>
+
+<!-- PAGE 5 : DERNIER MESSAGE -->
+
+<section id="stepFinal" class="hidden">
+
+    <div class="card">
+
+        
+
+        <div class="eyebrow">END OF THE SHOW</div>
+
+        <h2>Bon, c'est terminé !</h2>
+
+        <p class="final-message">
+            sayi brka bla dssara ro7 trw7 drk 
+        </p>
+
+        <div class="divider"></div>
+
+        <p>
+            Merci d'avoir supporté ce magnifique site
+            jusqu'à la fin. 
+        </p>
+
+        <div class="final-emoji">🌸💗</div>
+
+        <div class="signature">
+
+            <p>
+                Un petit cadeau imaginé et codé
+                spécialement pour toi.
+            </p>
+
+            <strong>Created by Rami </strong>
+
+            <p class="arabic" style="font-size:20px;margin-top:12px;">
+                من تصميم وبرمجة رامي
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="footer">
+    A LITTLE WORLD CREATED FOR RAHMA • BY RAMI
+</div>
+
+</div>
+</main>
+
+<script>
+
+let envelopeOpened = false;
+let giftOpened = false;
+
+/* NAVIGATION */
+
+function showStep(id) {
+
+    const steps = [
+        "step1",
+        "step2",
+        "step3",
+        "stepQuiz",
+        "stepFinal"
+    ];
+
+    steps.forEach(step => {
+        document.getElementById(step).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* OPEN ENVELOPE */
+
+function openEnvelope() {
+
+    if(envelopeOpened) return;
+
+    envelopeOpened = true;
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    createParticles(20);
+
+    setTimeout(() => {
+        showStep("step2");
+    }, 1100);
+}
+
+/* OPEN GIFT */
+
+function openGift() {
+
+    if(giftOpened) return;
+
+    giftOpened = true;
+
+    document.getElementById("gift")
+        .classList.add("open");
+
+    document.getElementById("giftLabel")
+        .textContent = "✨ La surprise arrive...";
+
+    document.getElementById("giftButton")
+        .style.display = "none";
+
+    createParticles(50);
+
+    setTimeout(() => {
+        showStep("step3");
+        createParticles(35);
+    }, 1400);
+}
+
+/* AGE QUIZ */
+
+function checkAge(age) {
+
+    const result = document.getElementById("quizResult");
+
+    if(age === 20) {
+
+        result.innerHTML = `
+            <h2>Bravo Rahma !</h2>
+
+            <p style="font-size:21px;color:#bd527e;font-weight:600;">
+                9flti 20 ans mais mzlti drari 
+            </p>
+
+            <p>
+                Bon... maintenant tu peux partir 😂
+            </p>
+
+            <button class="btn" onclick="showFinal()">
+                Dernière surprise 👋
+            </button>
+        `;
+
+        createParticles(40);
+
+    } else if(age === 5) {
+
+        result.innerHTML = `
+            <h2>👶 Hahaha !</h2>
+            <p>5 ans ? Et tu as déjà un téléphone ? 😂</p>
+            <p>Essaie encore Rahma !</p>
+        `;
+
+    } else if(age === 100) {
+
+        result.innerHTML = `
+            <h2>👵 Oups !</h2>
+            <p>100 ans ? On a oublié de commander le gâteau XXL ! 😂</p>
+            <p>Essaie encore Rahma !</p>
+        `;
+    }
+}
+
+/* FINAL PAGE */
+
+function showFinal() {
+
+    showStep("stepFinal");
+    createParticles(60);
+
+}
+
+/* PARTICLES */
+
+function createParticles(count) {
+
+    const symbols = [
+        "🌸", "🌷", "✨", "💗",
+        "🦋", "⭐", "🎀", "🌺"
+    ];
+
+    for(let i = 0; i < count; i++) {
+
+        setTimeout(() => {
+
+            const p = document.createElement("div");
+
+            p.className = "particle";
+
+            p.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            p.style.left = Math.random() * 100 + "vw";
+
+            p.style.fontSize =
+                (15 + Math.random() * 22) + "px";
+
+            const duration = 3 + Math.random() * 4;
+
+            p.style.animationDuration = duration + "s";
+
+            document.body.appendChild(p);
+
+            setTimeout(() => p.remove(), duration * 1000);
+
+        }, i * 50);
+
+    }
+}
+
+/* FLOATING BACKGROUND */
+
+setInterval(() => {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.textContent = Math.random() > .5 ? "✦" : "🌸";
+
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = "15px";
+    p.style.opacity = ".4";
+    p.style.animationDuration = "8s";
+
+    document.body.appendChild(p);
+
+    setTimeout(() => p.remove(), 8000);
+
+}, 1800);
+
+</script>
+
+</body>
+</html>
